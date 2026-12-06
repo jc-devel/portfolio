@@ -1,12 +1,15 @@
 # José Campos · oksoyjose.cl
 
-Sitio personal construido con Astro y Tailwind CSS.
+Sitio personal construido con Astro 7 y Tailwind CSS 4 (plugin de Vite).
 
 - `/`: perfil profesional, experiencia y proyectos.
 - `/personal`: «Sí, soy José», álbum y espacio personal.
 - `/portfolio`: redirección de compatibilidad al inicio.
 
 ## Desarrollo
+
+Usar Node.js 26 (`fnm use 26`). La versión está definida en `.nvmrc` y
+`engines.node` de `package.json`.
 
 ```sh
 npm install
