@@ -3,21 +3,23 @@ import Layout from "../layouts/Layout.astro";
 const capabilities = [
   {
     number: "01",
-    title: "Desarrollo de software",
-    text: "Aplicaciones web y servicios que responden a necesidades reales del negocio.",
-    tools: "Python · TypeScript · React · Next.js · Astro · C# / .NET",
+    title: "Decisiones y soluciones",
+    text: "Conecto las necesidades institucionales con soluciones viables, considerando arquitectura, integración y recursos disponibles.",
+    tools:
+      "Arquitectura de software · Interoperabilidad · Transformación digital",
   },
   {
     number: "02",
-    title: "Arquitectura e integración",
-    text: "Diseño de soluciones, interoperabilidad y automatización de procesos entre sistemas.",
-    tools: "SQL Server · PostgreSQL · MySQL · APIs · Procesos batch",
+    title: "Coordinación y ejecución",
+    text: "Coordino equipos internos y proveedores, establezco lineamientos técnicos y participo en la implementación para llevar los proyectos a la práctica.",
+    tools:
+      "Liderazgo técnico · Equipos y proveedores · Lineamientos de desarrollo",
   },
   {
     number: "03",
-    title: "Infraestructura y entrega",
-    text: "Entornos híbridos, despliegues automatizados y continuidad de las plataformas.",
-    tools: "AWS · Docker · GitLab CI/CD · Coolify · Cloudflare",
+    title: "Operación y evolución",
+    text: "Gestiono infraestructura y automatizo despliegues, con atención a la continuidad operacional, el rendimiento y la eficiencia presupuestaria.",
+    tools: "Infraestructura híbrida · AWS · CI/CD · Automatización",
   },
 ];
 const cases = [
@@ -31,30 +33,34 @@ const cases = [
     focus: ["Gestión técnica", "Coordinación", "Continuidad operacional"],
     context: "Subsecretaría de Energía",
     detail:
-      "Mi responsabilidad abarcó la coordinación técnica del programa a lo largo de su implementación y evolución.",
+      "Mi aporte fue conducir la gestión técnica del programa: coordinar su implementación y evolución, con responsabilidad sobre su continuidad operacional.",
     diagram: ["Implementación", "Evolución", "Continuidad"],
   },
   {
     number: "02",
-    category: "Sector público · Desarrollo de plataformas",
+    category: "Sector público · Transformación digital",
     title: "Sistemas para el sector energético",
     intro:
-      "Desarrollo de plataformas institucionales como Gestiona Energía y el Balance Nacional de Energía.",
-    role: "Desarrollé plataformas institucionales y participo en el desarrollo, mantenimiento y evolución de los sistemas de la Subsecretaría de Energía.",
-    focus: ["Desarrollo web", "Mantenimiento", "Evolución de sistemas"],
+      "Soluciones para necesidades institucionales, desde su implementación hasta su evolución en el tiempo.",
+    role: "Desarrollé Gestiona Energía y el Balance Nacional de Energía. Actualmente lidero el desarrollo, mantenimiento y evolución de plataformas institucionales, coordinando equipos internos y proveedores.",
+    focus: [
+      "Transformación digital",
+      "Equipos y proveedores",
+      "Evolución de sistemas",
+    ],
     context: "Subsecretaría de Energía",
     detail:
-      "Mi trabajo combina desarrollo y evolución de sistemas institucionales, incluyendo plataformas que continúan en uso en la institución.",
-    diagram: ["Desarrollo", "Mantenimiento", "Evolución"],
+      "Mi responsabilidad también incluye gestionar infraestructura híbrida on-premise y AWS, automatizar despliegues y establecer lineamientos de desarrollo para equipos internos y externos.",
+    diagram: ["Necesidad institucional", "Implementación", "Evolución"],
   },
   {
     number: "03",
     category: "Sector financiero · Integración y procesos",
     title: "Pagos masivos y Cheque Seguro",
     intro:
-      "Desarrollo e implementación de plataformas financieras en Servibanca para BancoEstado.",
+      "Liderazgo en la implementación e integración de plataformas y procesos financieros para BancoEstado, desde Servibanca.",
     role: "Lideré desarrollos e implementaciones y optimicé notificaciones, rendiciones y procesos de pagos masivos que procesaban más de un millón de registros.",
-    focus: ["Procesos batch", "Interoperabilidad", "Optimización"],
+    focus: ["Implementación", "Interoperabilidad", "Optimización de procesos"],
     context: "Servibanca · 2014–2018",
     detail:
       "También implementé mecanismos de interoperabilidad cifrada entre sistemas desarrollados en distintos lenguajes.",
@@ -72,11 +78,14 @@ const cases = [
           · Santiago, Chile
         </p>
         <h1 id="hero-title">
-          Software con propósito.<br /><span>De principio a fin.</span>
+          Del desafío a una solución<br /><span>que funciona.</span>
         </h1>
         <p class="hero-description">
-          Soy José Campos. Desarrollo y lidero plataformas para el sector
-          público y financiero, desde la implementación hasta su operación.
+          Soy José Campos. Conecto necesidades, equipos y tecnología para llevar
+          proyectos desde su definición hasta su operación.
+        </p>
+        <p class="hero-specialties">
+          Ingeniería de software · Liderazgo técnico · Transformación digital
         </p>
         <div class="actions">
           <a class="button primary" href="#proyectos"
@@ -107,23 +116,26 @@ const cases = [
             height="640"
             fetchpriority="high"
           /><figcaption>
-            <span>José Campos</span><span>Desarrollo + liderazgo técnico</span>
+            <span>José Campos</span><span>Ingeniería + liderazgo técnico</span>
           </figcaption>
         </figure>
         <div class="portrait-note">
-          <span aria-hidden="true">↳</span> Tecnología con propósito.<br
-          />Sistemas pensados para el mundo real.
+          <span aria-hidden="true">↳</span> Entender el desafío.<br />Conducir
+          la solución.
         </div>
       </div>
       <div class="hero-facts">
-        <div><strong>Desde 2014</strong><span>Construyendo software</span></div>
+        <div>
+          <strong>Desde 2014</strong><span
+            >Resolviendo desafíos tecnológicos</span>
+        </div>
         <div>
           <strong>Sector público y banca</strong><span
             >Experiencia en entornos exigentes</span
           >
         </div>
         <div>
-          <strong>Desarrollo + operación</strong><span
+          <strong>De la definición a la operación</strong><span
             >Una visión de principio a fin</span
           >
         </div>
@@ -139,8 +151,8 @@ const cases = [
         <p class="eyebrow">Trayectoria</p><h2 id="experience-title">
           Experiencia que<br />respalda el trabajo.
         </h2><p>
-          Desarrollo, coordinación técnica y evolución de sistemas a lo largo de
-          más de una década.
+          Más de una década combinando ingeniería, coordinación de equipos y
+          responsabilidad sobre plataformas en operación.
         </p>
       </div>
       <div class="experience-list">
@@ -193,8 +205,8 @@ const cases = [
           <p class="eyebrow">Trabajo seleccionado</p><h2 id="projects-title">
             Problemas reales.<br />Responsabilidades concretas.
           </h2><p>
-            Una selección de proyectos que refleja mi experiencia en desarrollo
-            y gestión técnica.
+            Proyectos en los que asumí responsabilidades de gestión técnica,
+            coordinación, implementación y continuidad operacional.
           </p>
         </div>
         <div class="case-list">
@@ -250,10 +262,10 @@ const cases = [
     <section class="section shell" aria-labelledby="capabilities-title">
       <div class="section-heading">
         <p class="eyebrow">Capacidades</p><h2 id="capabilities-title">
-          Una visión completa<br />del software.
+          Criterio para decidir.<br />Capacidad para ejecutar.
         </h2><p>
-          Conecto el desarrollo de aplicaciones con la infraestructura y los
-          procesos que las mantienen operativas.
+          Mi aporte conecta las decisiones técnicas, el trabajo de los equipos y
+          la operación de las soluciones.
         </p>
       </div><div class="capabilities">
         {
@@ -290,8 +302,8 @@ const cases = [
         </h2><p>
           Soy ingeniero civil en Informática de la Universidad de Santiago de
           Chile e ingeniero en Informática de Duoc UC. Mi trayectoria combina el
-          desarrollo de software con la coordinación técnica y la operación de
-          plataformas.
+          liderazgo técnico con la implementación de soluciones y la operación
+          de plataformas para el sector público y financiero.
         </p><p>
           Fuera del trabajo, disfruto el senderismo, el fútbol y el
           entrenamiento OCR. La montaña y el deporte son parte de mi vida, y
@@ -317,8 +329,8 @@ const cases = [
         <p class="eyebrow">¿Conversamos?</p><h2>
           El próximo desafío<br />empieza con una conversación.
         </h2><p>
-          Si mi experiencia encaja con lo que busca tu equipo, me encantará
-          conocer el proyecto.
+          Si tu equipo necesita conectar una necesidad con una solución
+          tecnológica y llevarla a la práctica, conversemos.
         </p><div class="actions">
           <a class="button light" href="mailto:josigna.cp@gmail.com"
             >Escríbeme <span aria-hidden="true">↗</span></a

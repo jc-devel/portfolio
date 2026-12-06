@@ -951,3 +951,18 @@ details p {
     transform: none;
   }
 }
+
+.hero-specialties {
+  margin: 18px auto 0;
+  max-width: 620px;
+  color: var(--green);
+  font-size: 12px;
+  line-height: 1.7;
+  text-wrap: balance;
+}
+@media (max-width: 600px) {
+  .hero-specialties {
+    max-width: 300px;
+    font-size: 11px;
+  }
+}
