@@ -1,95 +1,178 @@
 ---
+import { Image } from "astro:assets";
 import Gallery from "../components/Gallery.astro";
-import "../styles/main.css";
-import PersonalHero from "../components/PersonalHero.astro";
+import hero from "../../public/personal/background-hero.webp";
+import "../styles/personal.css";
+const title = "José, entre caminos.";
+const description =
+  "Montaña, amigos y momentos que vale la pena guardar. Un pequeño rincón del mundo de José Campos.";
 ---
 
 <!doctype html>
 <html lang="es">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>Fuera del código · José Campos</title>
-    <meta
-      name="description"
-      content="Pagina personal de José Campos, desarrollador web y deportista. Ubicado en Santiago, Chile."
+    <meta charset="UTF-8" /><meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
     />
-    <meta
-      name="keywords"
-      content="José Campos, Desarrollador Web, Deportista, Santiago, Chile"
+    <title>{title}</title><meta name="description" content={description} /><meta
+      name="author"
+      content="José Campos"
     />
-    <meta name="author" content="José Campos" />
-
-    <link rel="canonical" href="https://dotdev.cl/personal" />
-
-    <!-- Font Awesome if you need it
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css">
-  -->
-    <!-- <link rel="stylesheet" href="https://unpkg.com/tailwindcss@2.2.19/dist/tailwind.min.css"/>  -->
-    <!--Replace with your tailwind.css once created-->
+    <link rel="canonical" href="https://dotdev.cl/personal" /><link
+      rel="icon"
+      type="image/svg+xml"
+      href="/favicon.svg"
+    />
+    <meta name="theme-color" content="#f6f4ef" />
+    <meta property="og:type" content="website" /><meta
+      property="og:locale"
+      content="es_CL"
+    /><meta property="og:title" content={title} /><meta
+      property="og:description"
+      content={description}
+    /><meta property="og:url" content="https://dotdev.cl/personal" />
+    <meta
+      property="og:image"
+      content="https://dotdev.cl/personal/social.jpg"
+    /><meta property="og:image:width" content="1200" /><meta
+      property="og:image:height"
+      content="630"
+    /><meta
+      property="og:image:alt"
+      content="Atardecer sobre Santiago, camino a Punta de Damas"
+    />
+    <meta name="twitter:card" content="summary_large_image" /><meta
+      name="twitter:title"
+      content={title}
+    /><meta name="twitter:description" content={description} /><meta
+      name="twitter:image"
+      content="https://dotdev.cl/personal/social.jpg"
+    />
   </head>
-
-  <body
-    class="is-preload font-sans antialiased text-gray-900 leading-normal tracking-wider bg-cover bg-center max-h-screen"
-    style="background-image:url('/personal/background-hero.webp');"
-  >
-    <div class="absolute top-0 right-0 h-12 w-18 p-4 z-50">
-      <button
-        type="button"
-        aria-label="Cambiar tema"
-        aria-pressed="false"
-        class="js-change-theme focus:outline-none cursor-pointer">🌙</button
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="personal-header wrap">
+      <a class="personal-name" href="/personal"
+        >José Campos<span aria-hidden="true">.</span></a
+      ><nav aria-label="Navegación personal">
+        <a href="#momentos">Mis momentos</a><button
+          class="share-button"
+          type="button"
+          hidden>Compartir <span aria-hidden="true">↗</span></button
+        >
+      </nav>
+    </header>
+    <main id="contenido">
+      <section class="personal-hero wrap" aria-labelledby="personal-title">
+        <div class="hero-heading">
+          <p class="eyebrow">Un poco de mi mundo</p><h1 id="personal-title">
+            José,<br /><span>entre caminos.</span>
+          </h1><p class="hero-intro">
+            Entre cerros, amigos y un próximo camino por descubrir.
+          </p>
+        </div><figure class="hero-photo">
+          <Image
+            src={hero}
+            widths={[700, 1200, 1800]}
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            width={1800}
+            alt="Atardecer sobre Santiago visto desde el camino a Punta de Damas, con el horizonte naranja y las montañas a lo lejos"
+            fetchpriority="high"
+          /><figcaption>
+            <span>Santiago al atardecer, camino a Punta de Damas.</span><a
+              href="#momentos"
+              aria-label="Ver mis momentos">↓</a
+            >
+          </figcaption>
+        </figure>
+      </section>
+      <section class="intro-section wrap" aria-labelledby="intro-title">
+        <p class="eyebrow">Hola, soy José</p><div>
+          <h2 id="intro-title">No todo pasa<br />frente a una pantalla.</h2><p>
+            Me gusta salir a caminar, subir cerros y compartir el camino con
+            amigos. También hay espacio para el fútbol, el entrenamiento y
+            descubrir nuevos lugares.
+          </p><p>
+            Este es mi rincón para guardar un poco de eso: paisajes, escapadas y
+            momentos fuera de la rutina.
+          </p><div class="interests" aria-label="Mis intereses">
+            <span>Montaña</span><span>Fútbol</span><span>OCR</span><span
+              >Amigos</span
+            >
+          </div>
+        </div>
+      </section>
+      <section
+        id="momentos"
+        class="moments wrap"
+        aria-labelledby="moments-title"
       >
-    </div>
-
-    <div id="wrapper">
-      <PersonalHero />
-
-      <Gallery />
-    </div>
-
-    <script is:inline src="/scripts/jquery.min.js"></script>
-    <script is:inline src="/scripts/jquery.poptrox.min.js"></script>
-    <script is:inline src="/scripts/browser.min.js"></script>
-    <script is:inline src="/scripts/breakpoints.min.js"></script>
-    <script is:inline src="/scripts/util.js"></script>
-    <script is:inline src="/scripts/main.js"></script>
-
+        <div class="gallery-heading">
+          <div>
+            <p class="eyebrow">Recuerdos al aire libre</p><h2
+              id="moments-title"
+            >
+              Un álbum sin apuro.
+            </h2>
+          </div><p>
+            Pedacitos de camino que me traje de vuelta.<br />Toca una foto y
+            mira un poco más.
+          </p>
+        </div><Gallery />
+      </section>
+      <section class="closing wrap">
+        <span class="closing-mark" aria-hidden="true">↗</span><p>
+          Siempre queda<br /><span>un camino por descubrir.</span>
+        </p><a href="#contenido">Volver arriba ↑</a>
+      </section>
+    </main>
+    <footer class="personal-footer wrap">
+      <div>
+        <a class="personal-name" href="/personal"
+          >José Campos<span aria-hidden="true">.</span></a
+        ><p>Un rincón personal, hecho desde Chile.</p>
+      </div><a class="work-link" href="/"
+        >También construyo software <span aria-hidden="true">↗</span></a
+      >
+    </footer>
+    <p class="share-status" role="status" aria-live="polite"></p>
     <script>
-      //Init tooltips
-      import tippy from "tippy.js";
-      tippy(".link", {
-        placement: "bottom",
-      });
-
-      //Toggle mode
-      const toggle = document.querySelector(
-        ".js-change-theme",
-      ) as HTMLButtonElement;
-      const body = document.querySelector("body") as HTMLBodyElement;
-      const profile = document.getElementById("profile") as HTMLDivElement;
-
-      toggle.addEventListener("click", () => {
-        toggle.setAttribute(
-          "aria-pressed",
-          String(toggle.getAttribute("aria-pressed") !== "true"),
-        );
-
-        if (body.classList.contains("text-gray-900")) {
-          toggle.innerHTML = "☀️";
-          body.classList.remove("text-gray-900");
-          body.classList.add("text-gray-100");
-
-          profile.classList.remove("bg-white");
-          profile.classList.add("bg-gray-900");
-        } else {
-          toggle.innerHTML = "🌙";
-          body.classList.remove("text-gray-100");
-          body.classList.add("text-gray-900");
-
-          profile.classList.remove("bg-gray-900");
-          profile.classList.add("bg-white");
+      const shareButton =
+        document.querySelector<HTMLButtonElement>(".share-button")!;
+      const status = document.querySelector<HTMLElement>(".share-status")!;
+      if (
+        typeof navigator.share === "function" ||
+        typeof navigator.clipboard?.writeText === "function"
+      )
+        shareButton.hidden = false;
+      let timer: ReturnType<typeof setTimeout>;
+      shareButton.addEventListener("click", async () => {
+        const url = new URL("/personal", window.location.origin).href;
+        try {
+          if (navigator.share)
+            await navigator.share({
+              title: "José, entre caminos.",
+              text: "Un poco de mi mundo: montaña, amigos y caminos por descubrir.",
+              url,
+            });
+          else {
+            await navigator.clipboard.writeText(url);
+            status.textContent = "Enlace copiado. ¡Listo para compartir!";
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+              status.textContent = "";
+            }, 4000);
+          }
+        } catch (error) {
+          if (!(error instanceof DOMException && error.name === "AbortError")) {
+            status.textContent =
+              "Puedes copiar el enlace desde la barra del navegador.";
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+              status.textContent = "";
+            }, 5000);
+          }
         }
       });
     </script>
