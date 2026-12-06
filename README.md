@@ -1,54 +1,54 @@
-# Astro Starter Kit: Basics
+# José Campos · oksoyjose.cl
+
+Sitio personal construido con Astro y Tailwind CSS.
+
+- `/`: perfil profesional, experiencia y proyectos.
+- `/personal`: «Sí, soy José», álbum y espacio personal.
+- `/portfolio`: redirección de compatibilidad al inicio.
+
+## Desarrollo
 
 ```sh
-npm create astro@latest -- --template basics
+npm install
+npm run dev
+npm run build
+npm run preview
 ```
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+`npm run build` ejecuta la comprobación de Astro y genera el sitio estático en `dist/`.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Dominio e indexación
 
-![just-the-basics](https://github.com/withastro/astro/assets/2244813/a0a5533c-a856-4198-8470-2d67b1d7c554)
+El dominio definitivo se define en `site` dentro de `astro.config.mjs`:
+`https://oksoyjose.cl`. Las URLs canónicas, metadatos, sitemap y robots.txt
+se generan a partir de esa configuración.
 
-## 🚀 Project Structure
+- `/sitemap.xml`: incluye el inicio y `/personal`; excluye errores y redirecciones.
+- `/robots.txt`: permite el rastreo e indica la ubicación del sitemap.
+- El inicio incluye datos estructurados `WebSite`, `ProfilePage` y `Person`.
+- La página 404 declara `noindex`.
 
-Inside of your Astro project, you'll see the following folders and files:
+Al añadir una página pública que deba indexarse, actualizar la lista de rutas en
+`src/pages/sitemap.xml.ts`. No se generan fechas de modificación ficticias.
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── components/
-│   │   └── Card.astro
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Google Search Console: después de publicar
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+1. Publicar el contenido de `dist/` en el hosting de `oksoyjose.cl` con HTTPS.
+2. Comprobar que `/` y `/personal` responden con HTTP 200, y que una URL inexistente
+   responde con HTTP 404. No usar una regla que devuelva el inicio para cualquier URL.
+3. Si se mantienen otros dominios o `www`, configurar redirecciones permanentes en
+   el hosting hacia `https://oksoyjose.cl`, conservando la ruta. Comprobar también
+   la redirección de `/portfolio` al inicio; en hosting estático Astro genera una
+   redirección HTML, y una redirección HTTP permanente debe configurarse en el hosting.
+4. Añadir una propiedad de tipo **Dominio** para `oksoyjose.cl` en Search Console.
+5. Copiar el registro TXT de verificación proporcionado por Google al proveedor DNS
+   del dominio y completar la verificación. El valor es específico de la cuenta;
+   no se incluye ningún token inventado en el proyecto.
+6. En **Sitemaps**, enviar `https://oksoyjose.cl/sitemap.xml`.
+7. Inspeccionar `https://oksoyjose.cl/` y `https://oksoyjose.cl/personal` con la prueba
+   de URL publicada y solicitar su indexación.
+8. Revisar después los informes de indexación. Enviar el sitemap o solicitar la
+   indexación no garantiza que Google indexe las páginas ni una posición concreta.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Estos cambios preparan los archivos del sitio. No crean una propiedad de Search
+Console, no cambian DNS y no publican automáticamente.

@@ -3,6 +3,8 @@ import { Image } from "astro:assets";
 import Gallery from "../components/Gallery.astro";
 import hero from "../../public/personal/background-hero.webp";
 import "../styles/personal.css";
+const canonical = new URL("/personal", Astro.site);
+const socialImage = new URL("/personal/social.jpg", Astro.site);
 const title = "Sí, soy José.";
 const description =
   "Montaña, amigos y momentos que vale la pena guardar. Un pequeño rincón del mundo de José Campos.";
@@ -19,7 +21,7 @@ const description =
       name="author"
       content="José Campos"
     />
-    <link rel="canonical" href="https://dotdev.cl/personal" /><link
+    <link rel="canonical" href={canonical} /><link
       rel="icon"
       type="image/svg+xml"
       href="/favicon.svg"
@@ -31,14 +33,11 @@ const description =
     /><meta property="og:title" content={title} /><meta
       property="og:description"
       content={description}
-    /><meta property="og:url" content="https://dotdev.cl/personal" />
-    <meta
-      property="og:image"
-      content="https://dotdev.cl/personal/social.jpg"
-    /><meta property="og:image:width" content="1200" /><meta
-      property="og:image:height"
-      content="630"
-    /><meta
+    /><meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} /><meta
+      property="og:image:width"
+      content="1200"
+    /><meta property="og:image:height" content="630" /><meta
       property="og:image:alt"
       content="Atardecer sobre Santiago, camino a Punta de Damas"
     />
@@ -47,7 +46,7 @@ const description =
       content={title}
     /><meta name="twitter:description" content={description} /><meta
       name="twitter:image"
-      content="https://dotdev.cl/personal/social.jpg"
+      content={socialImage}
     />
   </head>
   <body>

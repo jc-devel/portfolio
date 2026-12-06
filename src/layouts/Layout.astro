@@ -4,9 +4,52 @@ import Navigation from "../components/Navigation.astro";
 import Footer from "../components/Footer.astro";
 const {
   title = "José Campos · Ingeniería y liderazgo técnico",
+  noindex = false,
   description = "Ingeniero de software en Santiago, Chile. Conecto necesidades, equipos y tecnología: liderazgo técnico, transformación digital y soluciones desde su definición hasta su operación.",
 } = Astro.props;
-const canonical = new URL(Astro.url.pathname, "https://dotdev.cl");
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const profile =
+  Astro.url.pathname === "/"
+    ? {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": new URL("/#website", Astro.site).href,
+            url: Astro.site!.href,
+            name: "José Campos",
+            alternateName: "oksoyjose",
+            inLanguage: "es-CL",
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": new URL("/#profile", Astro.site).href,
+            url: canonical.href,
+            name: title,
+            description,
+            inLanguage: "es-CL",
+            isPartOf: { "@id": new URL("/#website", Astro.site).href },
+            mainEntity: { "@id": new URL("/#jose", Astro.site).href },
+          },
+          {
+            "@type": "Person",
+            "@id": new URL("/#jose", Astro.site).href,
+            name: "José Ignacio Campos Padilla",
+            alternateName: ["José Campos", "oksoyjose"],
+            url: Astro.site!.href,
+            image: new URL("/img/jose-2.webp", Astro.site).href,
+            jobTitle: "Ingeniero de software",
+            description,
+            sameAs: [
+              "https://www.linkedin.com/in/jcamposp/",
+              "https://github.com/jc-devel",
+              "https://www.instagram.com/oksoyjose/",
+            ],
+          },
+        ],
+      }
+    : null;
+const socialImage = new URL("/img/jose-2.webp", Astro.site).href;
 ---
 
 <!doctype html>
@@ -17,13 +60,32 @@ const canonical = new URL(Astro.url.pathname, "https://dotdev.cl");
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="José Campos" />
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="es_CL" />
+    <meta property="og:site_name" content="José Campos" />
+    <meta property="og:image" content={socialImage} />
+    <meta
+      property="og:image:alt"
+      content="José Campos, ingeniero de software"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    {
+      profile && (
+        <script
+          type="application/ld+json"
+          set:html={JSON.stringify(profile).replace(/</g, "\\u003c")}
+        />
+      )
+    }
     <meta name="theme-color" content="#f5f5f7" />
   </head>
   <body>
