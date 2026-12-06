@@ -1,99 +1,334 @@
 ---
-import { ClientRouter } from 'astro:transitions';
-import Gallery from '../components/Gallery.astro';
-import '../styles/main.css'
-import PersonalHero from '../components/PersonalHero.astro';
+import Layout from "../layouts/Layout.astro";
+const capabilities = [
+  {
+    number: "01",
+    title: "Desarrollo de software",
+    text: "Aplicaciones web y servicios que responden a necesidades reales del negocio.",
+    tools: "Python · TypeScript · React · Next.js · Astro · C# / .NET",
+  },
+  {
+    number: "02",
+    title: "Arquitectura e integración",
+    text: "Diseño de soluciones, interoperabilidad y automatización de procesos entre sistemas.",
+    tools: "SQL Server · PostgreSQL · MySQL · APIs · Procesos batch",
+  },
+  {
+    number: "03",
+    title: "Infraestructura y entrega",
+    text: "Entornos híbridos, despliegues automatizados y continuidad de las plataformas.",
+    tools: "AWS · Docker · GitLab CI/CD · Coolify · Cloudflare",
+  },
+];
+const cases = [
+  {
+    number: "01",
+    category: "Sector público · Gestión técnica",
+    title: "Subsidio Eléctrico",
+    intro:
+      "Implementación, evolución y continuidad operacional de una plataforma de alcance nacional.",
+    role: "Lideré integralmente la gestión técnica del programa del Ministerio de Energía, coordinando su implementación, evolución y continuidad operacional.",
+    focus: ["Gestión técnica", "Coordinación", "Continuidad operacional"],
+    context: "Subsecretaría de Energía",
+    detail:
+      "Mi responsabilidad abarcó la coordinación técnica del programa a lo largo de su implementación y evolución.",
+    diagram: ["Implementación", "Evolución", "Continuidad"],
+  },
+  {
+    number: "02",
+    category: "Sector público · Desarrollo de plataformas",
+    title: "Sistemas para el sector energético",
+    intro:
+      "Desarrollo de plataformas institucionales como Gestiona Energía y el Balance Nacional de Energía.",
+    role: "Desarrollé plataformas institucionales y participo en el desarrollo, mantenimiento y evolución de los sistemas de la Subsecretaría de Energía.",
+    focus: ["Desarrollo web", "Mantenimiento", "Evolución de sistemas"],
+    context: "Subsecretaría de Energía",
+    detail:
+      "Mi trabajo combina desarrollo y evolución de sistemas institucionales, incluyendo plataformas que continúan en uso en la institución.",
+    diagram: ["Desarrollo", "Mantenimiento", "Evolución"],
+  },
+  {
+    number: "03",
+    category: "Sector financiero · Integración y procesos",
+    title: "Pagos masivos y Cheque Seguro",
+    intro:
+      "Desarrollo e implementación de plataformas financieras en Servibanca para BancoEstado.",
+    role: "Lideré desarrollos e implementaciones y optimicé notificaciones, rendiciones y procesos de pagos masivos que procesaban más de un millón de registros.",
+    focus: ["Procesos batch", "Interoperabilidad", "Optimización"],
+    context: "Servibanca · 2014–2018",
+    detail:
+      "También implementé mecanismos de interoperabilidad cifrada entre sistemas desarrollados en distintos lenguajes.",
+    diagram: ["Notificaciones", "Rendiciones", "Pagos masivos"],
+  },
+];
 ---
 
-<!DOCTYPE html>
-<html lang="es">
+<Layout>
+  <main id="contenido">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <span class="status-dot" aria-hidden="true"></span> Ingeniero de software
+          · Santiago, Chile
+        </p>
+        <h1 id="hero-title">
+          De la idea<br />a un sistema<br /><span>que funciona.</span>
+        </h1>
+        <p class="hero-description">
+          Soy José Campos. Desarrollo y lidero plataformas para el sector
+          público y financiero, desde la implementación hasta su operación.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#proyectos"
+            >Conoce mi trabajo <span aria-hidden="true">↗</span></a
+          >
+          <a
+            class="text-link"
+            href="https://www.linkedin.com/in/jcamposp/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >LinkedIn <span aria-hidden="true">↗</span></a
+          >
+          <a
+            class="text-link"
+            href="https://github.com/jc-devel"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </div>
+      <div class="hero-aside">
+        <figure class="portrait">
+          <img
+            src="/img/jose-2.webp"
+            alt="José Campos"
+            width="560"
+            height="640"
+            fetchpriority="high"
+          /><figcaption>
+            <span>José Campos</span><span>Desarrollo + liderazgo técnico</span>
+          </figcaption>
+        </figure>
+        <div class="portrait-note">
+          <span aria-hidden="true">↳</span> Tecnología con propósito.<br
+          />Sistemas pensados para el mundo real.
+        </div>
+      </div>
+      <div class="hero-facts">
+        <div><strong>Desde 2014</strong><span>Construyendo software</span></div>
+        <div>
+          <strong>Sector público y banca</strong><span
+            >Experiencia en entornos exigentes</span>
+        </div>
+        <div>
+          <strong>Desarrollo + operación</strong><span
+            >Una visión de principio a fin</span>
+        </div>
+      </div>
+    </section>
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <title>José Campos</title>
-  <meta name="description" content="Pagina personal de José Campos, desarrollador web y deportista. Ubicado en Santiago, Chile.">
-  <meta name="keywords" content="José Campos, Desarrollador Web, Deportista, Santiago, Chile">
-  <meta name="author" content="José Campos">
+    <section
+      id="experiencia"
+      class="section shell"
+      aria-labelledby="experience-title"
+    >
+      <div class="section-heading">
+        <p class="eyebrow">01 / Trayectoria</p><h2 id="experience-title">
+          Experiencia que<br />respalda el trabajo.
+        </h2><p>
+          Desarrollo, coordinación técnica y evolución de sistemas a lo largo de
+          más de una década.
+        </p>
+      </div>
+      <div class="experience-list">
+        <article class="experience-row">
+          <div class="experience-date">
+            2018 — Actualidad<span>Sector público</span>
+          </div><div>
+            <h3>Ingeniero de software</h3><p class="company">
+              Subsecretaría de Energía
+            </p><p>
+              Lidero el desarrollo, mantenimiento y evolución de plataformas
+              institucionales. Coordino equipos internos y proveedores y ejecuto
+              soluciones vinculadas a la transformación digital del Estado.
+            </p><ul>
+              <li>Gestión técnica del programa Subsidio Eléctrico.</li><li>
+                Infraestructura híbrida on-premise y AWS.
+              </li><li>Pipelines CI/CD con GitLab, Docker y Coolify.</li><li>
+                Lineamientos de desarrollo para equipos internos y externos.
+              </li>
+            </ul>
+          </div>
+        </article>
+        <article class="experience-row">
+          <div class="experience-date">
+            2014 — 2018<span>Sector financiero</span>
+          </div><div>
+            <h3>Desarrollador web</h3><p class="company">Servibanca</p><p>
+              Desarrollo e implementación de plataformas financieras para
+              BancoEstado, incluyendo Cheque Seguro y Pagos Masivos.
+            </p><ul>
+              <li>
+                Optimización de procesos que procesaban más de un millón de
+                registros.
+              </li><li>Interoperabilidad cifrada entre sistemas.</li><li>
+                Diseño de aplicaciones y servicios transversales.
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
 
+    <section
+      id="proyectos"
+      class="projects-section"
+      aria-labelledby="projects-title"
+    >
+      <div class="shell section">
+        <div class="section-heading">
+          <p class="eyebrow">02 / Trabajo seleccionado</p><h2
+            id="projects-title"
+          >
+            Problemas reales.<br />Responsabilidades concretas.
+          </h2><p>
+            Una selección de proyectos que refleja mi experiencia en desarrollo
+            y gestión técnica.
+          </p>
+        </div>
+        <div class="case-list">
+          {
+            cases.map((project) => (
+              <article class="case">
+                <>
+                  <div class="case-visual" aria-hidden="true">
+                    <>
+                      <span class="case-number">{project.number}</span>
+                      <span class="diagram-label">{project.context}</span>
+                      <div class="process-diagram">
+                        {project.diagram.map((step, i) => (
+                          <>
+                            <span>{step}</span>
+                            {i < project.diagram.length - 1 && <b>↓</b>}
+                          </>
+                        ))}
+                      </div>
+                      <span class="diagram-caption">Áreas de trabajo</span>
+                    </>
+                  </div>
+                  <div class="case-content">
+                    <>
+                      <p class="eyebrow">{project.category}</p>
+                      <h3>{project.title}</h3>
+                      <p class="case-intro">{project.intro}</p>
+                      <p>{project.role}</p>
+                      <div class="tags">
+                        {project.focus.map((tag) => (
+                          <span>{tag}</span>
+                        ))}
+                      </div>
+                      <details>
+                        <>
+                          <summary>
+                            Más sobre mi aporte{" "}
+                            <span aria-hidden="true">+</span>
+                          </summary>
+                          <p>{project.detail}</p>
+                        </>
+                      </details>
+                    </>
+                  </div>
+                </>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
 
-  <link rel="canonical" href="https://dotdev.cl" />
+    <section class="section shell" aria-labelledby="capabilities-title">
+      <div class="section-heading">
+        <p class="eyebrow">03 / Capacidades</p><h2 id="capabilities-title">
+          Una visión completa<br />del software.
+        </h2><p>
+          Conecto el desarrollo de aplicaciones con la infraestructura y los
+          procesos que las mantienen operativas.
+        </p>
+      </div><div class="capabilities">
+        {
+          capabilities.map((item) => (
+            <article>
+              <>
+                <span class="capability-number">{item.number}</span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+                <p class="tools">{item.tools}</p>
+              </>
+            </article>
+          ))
+        }
+      </div>
+    </section>
 
-  <!-- Font Awesome if you need it
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css">
-  -->
-  <!-- <link rel="stylesheet" href="https://unpkg.com/tailwindcss@2.2.19/dist/tailwind.min.css"/>  -->
-  <!--Replace with your tailwind.css once created-->
+    <section
+      id="sobre-mi"
+      class="about-section shell section"
+      aria-labelledby="about-title"
+    >
+      <div class="about-image">
+        <img
+          src="/img/jose-mountain.webp"
+          alt="José Campos disfrutando de la montaña"
+          width="560"
+          height="640"
+          loading="lazy"
+        /><span>También hay vida fuera del código.</span>
+      </div><div class="about-copy">
+        <p class="eyebrow">04 / Un poco más de mí</p><h2 id="about-title">
+          Curiosidad para construir.<br />Energía para explorar.
+        </h2><p>
+          Soy ingeniero civil en Informática de la Universidad de Santiago de
+          Chile e ingeniero en Informática de Duoc UC. Mi trayectoria combina el
+          desarrollo de software con la coordinación técnica y la operación de
+          plataformas.
+        </p><p>
+          Fuera del trabajo, disfruto el senderismo, el fútbol y el
+          entrenamiento OCR. La montaña y el deporte son parte de mi vida, y
+          tienen su propio espacio aquí.
+        </p><a class="text-link" href="/personal"
+          >Fuera del código <span aria-hidden="true">↗</span></a
+        ><div class="education">
+          <p>
+            <strong>Ingeniería Civil en Informática</strong><span
+              >Universidad de Santiago de Chile · 2019–2022</span>
+          </p><p>
+            <strong>Ingeniería en Informática</strong><span
+              >Duoc UC · 2012–2015</span>
+          </p>
+        </div>
+      </div>
+    </section>
 
-  <ClientRouter />
-
-</head>
-
-<body  class="is-preload font-sans antialiased text-gray-900 leading-normal tracking-wider bg-cover bg-center max-h-screen" style="background-image:url('personal/background-hero.webp');" >
-
-
-	<div class="absolute top-0 right-0 h-12 w-18 p-4 z-50">
-		<a class="js-change-theme focus:outline-none cursor-pointer">🌙</a> 
-	</div>
-
-  <div id="wrapper"> 
-
-    
-
-	<PersonalHero />
-
-
-	<Gallery />
-  </div>
-  
-
-
-	<script is:inline src="/scripts/jquery.min.js"></script>
-	<script is:inline src="/scripts/jquery.poptrox.min.js"></script>
-	<script is:inline src="/scripts/browser.min.js"></script>
-	<script is:inline src="/scripts/breakpoints.min.js"></script>
-	<script is:inline src="/scripts/util.js"></script>
-	<script is:inline src="/scripts/main.js"></script>
-
-
-	<script>
-		//Init tooltips
-		import tippy from 'tippy.js'
-		tippy('.link',{
-		  placement: 'bottom'
-		})
-	
-	
-		//Toggle mode
-		const toggle = document.querySelector('.js-change-theme') as HTMLButtonElement;
-		const body = document.querySelector('body') as HTMLBodyElement;
-		const profile = document.getElementById('profile') as HTMLDivElement;
-	
-	
-		toggle.addEventListener('click', () => {
-	
-		  if (body.classList.contains('text-gray-900')) {
-			toggle.innerHTML = "☀️";
-			body.classList.remove('text-gray-900');
-			body.classList.add('text-gray-100');
-
-			profile.classList.remove('bg-white');
-			profile.classList.add('bg-gray-900');
-		  } else
-		  {
-			toggle.innerHTML = "🌙";
-			body.classList.remove('text-gray-100');
-			body.classList.add('text-gray-900');
-
-			profile.classList.remove('bg-gray-900');
-			profile.classList.add('bg-white');
-	
-		  }
-		});
-	
-	</script>
-
-</body>
-
-</html>
+    <section id="contacto" class="contact-section">
+      <div class="shell contact-inner">
+        <p class="eyebrow">¿Conversamos?</p><h2>
+          El próximo desafío<br />empieza con una conversación.
+        </h2><p>
+          Si mi experiencia encaja con lo que busca tu equipo, me encantará
+          conocer el proyecto.
+        </p><div class="actions">
+          <a class="button light" href="mailto:josigna.cp@gmail.com"
+            >Escríbeme <span aria-hidden="true">↗</span></a
+          ><a class="contact-email" href="mailto:josigna.cp@gmail.com"
+            >josigna.cp@gmail.com</a>
+        </div><a
+          class="resume-link"
+          href="https://docs.google.com/document/d/1SV8zcDdi7dGMgw-O9ZDnsk2RcwM1aTX8gRwq_H90yXQ/edit"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Consultar CV en Google Docs <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+</Layout>

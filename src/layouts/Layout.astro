@@ -1,45 +1,35 @@
 ---
-// src/layouts/Layout.astro
-// import { ViewTransitions } from "astro:transitions";
+import "../styles/professional.css";
 import Navigation from "../components/Navigation.astro";
 import Footer from "../components/Footer.astro";
-
-import { ClientRouter } from 'astro:transitions';
-
-
-const { title } = Astro.props;
+const {
+  title = "José Campos · Ingeniero de software",
+  description = "Ingeniero de software en Santiago, Chile. Desarrollo y liderazgo técnico de plataformas para el sector público y financiero, infraestructura y automatización.",
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, "https://dotdev.cl");
 ---
 
-<html lang="es" class="scroll-smooth">
+<!doctype html>
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="canonical" href="https://dotdev.cl" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <meta name="description" content="Portafolio de José Campos, desarrollador web y deportista. Ubicado en Santiago, Chile.">
-    <meta name="keywords" content="José Campos, Desarrollador Web, Deportista, Santiago, Chile">
-    <meta name="author" content="José Campos">
-    
-
-    
+    <meta name="description" content={description} />
+    <meta name="author" content="José Campos" />
+    <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    
-    <script is:inline>
-      // // On page load or when changing themes, best to add inline in `head` to avoid FOUC
-      // if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-      //   document.documentElement.classList.add('dark')
-      // } else {
-      //   document.documentElement.classList.remove('dark')
-      // }
-    </script>
-
-    <ClientRouter />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="es_CL" />
+    <meta name="theme-color" content="#174f49" />
   </head>
-  <body class="bg-gradient-to-r from-blue-200 to-blue-50 dark:bg-gray-900 text-gray-900 dark:text-white"> 
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <Navigation />
-
     <slot />
-
     <Footer />
   </body>
 </html>
