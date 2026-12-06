@@ -3,7 +3,7 @@ import { Image } from "astro:assets";
 import Gallery from "../components/Gallery.astro";
 import hero from "../../public/personal/background-hero.webp";
 import "../styles/personal.css";
-const title = "José, entre caminos.";
+const title = "Sí, soy José.";
 const description =
   "Montaña, amigos y momentos que vale la pena guardar. Un pequeño rincón del mundo de José Campos.";
 ---
@@ -67,7 +67,7 @@ const description =
       <section class="personal-hero wrap" aria-labelledby="personal-title">
         <div class="hero-heading">
           <p class="eyebrow">Un poco de mi mundo</p><h1 id="personal-title">
-            José,<br /><span>entre caminos.</span>
+            Sí,<br /><span>soy José.</span>
           </h1><p class="hero-intro">
             Entre cerros, amigos y un próximo camino por descubrir.
           </p>
@@ -152,7 +152,7 @@ const description =
         try {
           if (navigator.share)
             await navigator.share({
-              title: "José, entre caminos.",
+              title: "Sí, soy José.",
               text: "Un poco de mi mundo: montaña, amigos y caminos por descubrir.",
               url,
             });
