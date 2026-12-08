@@ -1,83 +1,14 @@
 ---
-import type { ImageMetadata } from "astro";
 import { Image, getImage } from "astro:assets";
-const images = import.meta.glob<{ default: ImageMetadata }>(
-  "/src/assets/*.{jpeg,webp}",
-  { eager: true },
-);
-const captions: Record<string, [string, string]> = {
-  "1A0D3B30": [
-    "Una pausa frente al hielo",
-    "José sentado frente a un glaciar y un lago entre montañas",
-  ],
-  "2F236B69": ["Un paso a la vez", "José ascendiendo por una ladera nevada"],
-  "39A17010": [
-    "La mejor parte: la compañía",
-    "Grupo de amigos en una cumbre con una bandera chilena",
-  ],
-  "3C8B32BC": [
-    "Una noche allá arriba",
-    "Carpas iluminadas bajo un cielo estrellado",
-  ],
-  "4062CBE1": [
-    "Paradas en el camino",
-    "José junto a una escultura de un animal prehistórico",
-  ],
-  "48030196": [
-    "Cuando se apaga el día",
-    "Cielo nocturno sobre la silueta de una montaña",
-  ],
-  "4954D36E": [
-    "Seguir el sendero",
-    "José recorriendo un sendero verde entre montañas",
-  ],
-  "57C37CEF": [
-    "Mirar un poco más lejos",
-    "José con bastones de trekking ante un paisaje de montañas",
-  ],
-  "5C9B1B60": [
-    "¿Y ahora, hacia dónde?",
-    "Señales de destinos en un cruce de senderos",
-  ],
-  "6AC1F919": [
-    "Cambiar de perspectiva",
-    "José sobre una roca frente a un valle y montañas nevadas",
-  ],
-  "73B20738": [
-    "Un alto para la foto",
-    "José con camiseta naranja frente a una montaña",
-  ],
-  "76E73128": [
-    "Quedarse hasta el atardecer",
-    "Sol sobre el horizonte del mar al atardecer",
-  ],
-  "837C3D2D": [
-    "Mejor si vamos juntos",
-    "Grupo caminando sobre la nieve bajo un cielo azul",
-  ],
-  "8AF7220F": [
-    "La luz del último tramo",
-    "José en una ladera nevada con luz de atardecer",
-  ],
-  CEE713D3: [
-    "Arriba, todo se ve distinto",
-    "José en una cumbre nevada con montañas al fondo",
-  ],
-  DEC02BAC: [
-    "Un recuerdo en la cumbre",
-    "Grupo de excursionistas junto a una cruz en una cumbre nevada",
-  ],
-};
+import { personalPhotos } from "../data/personal-photos";
 const photos = await Promise.all(
-  Object.entries(images).map(async ([path, image]) => {
-    const key = path.split("/").pop()!.slice(0, 8);
-    const [caption, alt] = captions[key];
+  personalPhotos.map(async (photo) => {
     const full = await getImage({
-      src: image.default,
-      width: Math.min(1800, image.default.width),
+      src: photo.image,
+      width: Math.min(1800, photo.image.width),
       format: "webp",
     });
-    return { image: image.default, caption, alt, full: full.src };
+    return { ...photo, full: full.src };
   }),
 );
 ---
@@ -88,7 +19,7 @@ const photos = await Promise.all(
       <figure
         class:list={[
           "photo",
-          { "photo-wide": index === 0 || index === 6 || index === 11 },
+          { "photo-wide": photo.wide },
         ]}
       >
         <>

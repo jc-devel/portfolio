@@ -20,6 +20,20 @@ npm run preview
 
 `npm run build` ejecuta la comprobación de Astro y genera el sitio estático en `dist/`.
 
+## Agregar fotos al álbum personal
+
+1. Copiar la imagen a `src/assets/personal/` conservando su nombre original.
+2. En `src/data/personal-photos.ts`, importar la imagen y añadir una entrada a
+   `personalPhotos` con `image`, `caption` (texto visible) y `alt` (descripción
+   accesible). La foto del milodón sirve como ejemplo.
+3. Mover la entrada a la posición deseada: la lista define el orden del álbum.
+   Usar `wide: true` si debe ocupar dos columnas.
+4. Ejecutar `npm run build`, revisar con `npm run preview` y publicar por el flujo
+   habitual del sitio.
+
+Astro genera las versiones optimizadas para la galería y el visor. Las fotos que
+no aparecen en la lista no se muestran automáticamente.
+
 ## Dominio e indexación
 
 El dominio definitivo se define en `site` dentro de `astro.config.mjs`:
